@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odia Culture Conservation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Oriya for Odia text -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Font Settings */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .odia-text {
+            font-family: 'Noto Sans Oriya', sans-serif;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Colors based on Odia Temples (Ochre, Red, Stone) */
+        .bg-odia-primary { background-color: #9a3412; } /* Orange-900 */
+        .text-odia-primary { color: #9a3412; }
+        .bg-odia-accent { background-color: #ea580c; } /* Orange-600 */
+        .text-odia-accent { color: #ea580c; }
+        
+        /* Pattern Overlay */
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hide sections by default */
+        .page-section {
+            display: none;
+        }
+        /* Show active section */
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 bg-odia-accent rounded-full flex items-center justify-center text-white mr-3">
+                        <span class="font-bold text-lg">O</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-odia-primary leading-tight">Odia Culture</h1>
+                        <p class="text-xs text-gray-500">Conservation Initiative</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <button onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-md hover:bg-orange-50 hover:text-odia-accent font-medium">Home</button>
+                    <button onclick="navigateTo('about')" class="nav-link px-3 py-2 rounded-md hover:bg-orange-50 hover:text-odia-accent font-medium">About</button>
+                    <button onclick="navigateTo('dance')" class="nav-link px-3 py-2 rounded-md hover:bg-orange-50 hover:text-odia-accent font-medium">Arts</button>
+                    <button onclick="navigateTo('festivals')" class="nav-link px-3 py-2 rounded-md hover:bg-orange-50 hover:text-odia-accent font-medium">Festivals</button>
+                    <button onclick="navigateTo('food')" class="nav-link px-3 py-2 rounded-md hover:bg-orange-50 hover:text-odia-accent font-medium">Food</button>
+                    <button onclick="navigateTo('contact')" class="ml-4 bg-odia-accent text-white px-4 py-2 rounded-md hover:bg-red-700 transition">Join Us</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigateTo('home')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-odia-accent hover:bg-orange-50">Home</button>
+                <button onclick="navigateTo('about')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-odia-accent hover:bg-orange-50">About</button>
+                <button onclick="navigateTo('dance')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-odia-accent hover:bg-orange-50">Dance & Arts</button>
+                <button onclick="navigateTo('festivals')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-odia-accent hover:bg-orange-50">Festivals</button>
+                <button onclick="navigateTo('food')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-odia-accent hover:bg-orange-50">Cuisine</button>
+                <button onclick="navigateTo('contact')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-odia-accent">Join Us</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ================= HOME SECTION ================= -->
+        <section id="home" class="page-section active fade-in">
+            <!-- Hero -->
+            <div class="bg-odia-primary text-white py-24 px-4 relative overflow-hidden pattern-bg">
+                <div class="max-w-6xl mx-auto text-center relative z-10">
+                    <div class="mb-6 flex justify-center">
+                        <div class="w-24 h-24 border-4 border-yellow-400 rounded-full flex items-center justify-center">
+                            <i class="fas fa-dharmachakra text-5xl text-yellow-400"></i>
+                        </div>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight serif-font">Odia Culture Conservation</h1>
+                    <p class="text-2xl md:text-3xl odia-text text-yellow-300 mb-8">“ଓଡ଼ିଆ ସଂସ୍କୃତି ହେଉଛି ଆମର ପରିଚୟ”</p>
+                    <button onclick="navigateTo('conservation')" class="bg-yellow-500 text-red-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-400 transition shadow-lg inline-flex items-center gap-2">
+                        Save Our Culture <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Intro -->
+            <div class="max-w-6xl mx-auto py-16 px-4 text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 serif-font">Welcome to the Land of Jagannath</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto leading-relaxed text-lg">
+                    Odisha is a treasure trove of art, architecture, and ancient traditions. From the majestic temples of Bhubaneswar to the rhythmic beats of Odissi dance, our culture is a vibrant tapestry that needs preservation.
+                </p>
+            </div>
+
+            <!-- Highlights Grid -->
+            <div class="bg-orange-50 py-16 px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card 1 -->
+                        <div onclick="navigateTo('dance')" class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer border-t-4 border-red-500">
+                            <div class="text-red-500 text-4xl mb-4"><i class="fas fa-music"></i></div>
+                            <h3 class="text-xl font-bold mb-1">Dance & Music</h3>
+                            <p class="text-odia-accent odia-text mb-2">ନୃତ୍ୟ ଓ ସଙ୍ଗୀତ</p>
+                            <p class="text-sm text-gray-600">Odissi, Sambalpuri, and folk traditions.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div onclick="navigateTo('festivals')" class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer border-t-4 border-yellow-500">
+                            <div class="text-yellow-600 text-4xl mb-4"><i class="fas fa-calendar-alt"></i></div>
+                            <h3 class="text-xl font-bold mb-1">Festivals</h3>
+                            <p class="text-odia-accent odia-text mb-2">ପର୍ବ ପର୍ବାଣୀ</p>
+                            <p class="text-sm text-gray-600">Rath Yatra, Raja, Nuakhai celebrations.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div onclick="navigateTo('art')" class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer border-t-4 border-blue-500">
+                            <div class="text-blue-500 text-4xl mb-4"><i class="fas fa-paint-brush"></i></div>
+                            <h3 class="text-xl font-bold mb-1">Handicrafts</h3>
+                            <p class="text-odia-accent odia-text mb-2">ଶିଳ୍ପ କଳା</p>
+                            <p class="text-sm text-gray-600">Pattachitra, Silver Filigree, Stone Carving.</p>
+                        </div>
+                        <!-- Card 4 -->
+                        <div onclick="navigateTo('food')" class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer border-t-4 border-green-500">
+                            <div class="text-green-600 text-4xl mb-4"><i class="fas fa-utensils"></i></div>
+                            <h3 class="text-xl font-bold mb-1">Cuisine</h3>
+                            <p class="text-odia-accent odia-text mb-2">ଓଡ଼ିଆ ଖାଦ୍ୟ</p>
+                            <p class="text-sm text-gray-600">Pakhala, Dalma, Chhenapoda delights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+        <section id="about" class="page-section fade-in">
+            <div class="max-w-4xl mx-auto py-12 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-odia-primary mb-2 serif-font">About Odia Culture</h2>
+                    <p class="text-xl text-odia-accent odia-text">ଓଡ଼ିଆ ସଂସ୍କୃତି</p>
+                    <div class="w-24 h-1 bg-odia-accent mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="prose lg:prose-xl mx-auto text-gray-700">
+                    <h3 class="text-2xl font-bold text-gray-800 mt-8 mb-4">History of Odisha</h3>
+                    <p class="mb-6 leading-relaxed">
+                        Historically known as Kalinga, Utkal, or Odra, the state has a maritime history that influenced cultures across Southeast Asia. The Kalinga War transformed Emperor Ashoka, leading to the spread of Buddhism across the world.
+                    </p>
+
+                    <h3 class="text-2xl font-bold text-gray-800 mt-8 mb-4">Famous Saints & Poets</h3>
+                    <div class="space-y-4">
+                        <div class="bg-orange-50 p-4 rounded-lg border-l-4 border-odia-accent">
+                            <strong class="block text-lg">Sarala Das</strong>
+                            <span class="text-gray-600">The 'Adi Kabi' (First Poet) who wrote the Odia Mahabharata in the 15th century.</span>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg border-l-4 border-odia-accent">
+                            <strong class="block text-lg">Jayadeva</strong>
+                            <span class="text-gray-600">The 12th-century Sanskrit poet born in Odisha, known worldwide for the 'Gita Govinda'.</span>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg border-l-4 border-odia-accent">
+                            <strong class="block text-lg">Fakir Mohan Senapati</strong>
+                            <span class="text-gray-600">Regarded as the father of modern Odia literature and a social reformer.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DANCE & MUSIC SECTION ================= -->
+        <section id="dance" class="page-section fade-in">
+            <div class="max-w-6xl mx-auto py-12 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-odia-primary mb-2 serif-font">Dance & Music</h2>
+                    <p class="text-xl text-odia-accent odia-text">ନୃତ୍ୟ ଓ ସଙ୍ଗୀତ</p>
+                    <div class="w-24 h-1 bg-odia-accent mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Dance Column -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                            <i class="fas fa-users text-odia-accent"></i> Dance Forms
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500">
+                                <h4 class="text-xl font-bold text-red-700 mb-1">Odissi</h4>
+                                <p class="text-gray-600">One of the eight classical dance forms of India, originating from the temples of Odisha. Known for its 'Tribhangi' (three-part break) posture.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-500">
+                                <h4 class="text-xl font-bold text-yellow-700 mb-1">Sambalpuri</h4>
+                                <p class="text-gray-600">A high-energy folk dance from Western Odisha, famously associated with the song 'Rangabati'.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+                                <h4 class="text-xl font-bold text-green-700 mb-1">Gotipua</h4>
+                                <p class="text-gray-600">A traditional dance form performed by young boys dressed as women to praise Lord Jagannath.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Music Column -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                            <i class="fas fa-music text-odia-accent"></i> Music Forms
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h4 class="text-xl font-bold text-odia-primary mb-1">Odissi Music</h4>
+                                <p class="text-gray-600">A classical music system distinct from Hindustani and Carnatic, focusing on emotional lyrics and specific ragas.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h4 class="text-xl font-bold text-odia-primary mb-1">Bhajans</h4>
+                                <p class="text-gray-600">Devotional songs dedicated to Lord Jagannath, integral to the spiritual life of every Odia household.</p>
+                            </div>
+                        </div>
+                        <!-- Mock Video Embed -->
+                        <div class="mt-8 bg-black h-48 rounded-lg flex items-center justify-center text-white flex-col cursor-pointer hover:bg-gray-900 transition">
+                            <div class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center mb-2">
+                                <i class="fas fa-play ml-1"></i>
+                            </div>
+                            <span class="text-sm text-gray-400">Featured Video: Odissi Performance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FESTIVALS SECTION ================= -->
+        <section id="festivals" class="page-section fade-in">
+            <div class="max-w-6xl mx-auto py-12 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-odia-primary mb-2 serif-font">Festivals of Odisha</h2>
+                    <p class="text-xl text-odia-accent odia-text">ପର୍ବ ପର୍ବାଣୀ</p>
+                    <div class="w-24 h-1 bg-odia-accent mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Fest 1 -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-lg transition flex gap-4">
+                        <div class="text-4xl bg-orange-100 text-orange-600 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Rath Yatra</h3>
+                            <p class="text-odia-accent font-medium odia-text mb-1">ରଥଯାତ୍ରା</p>
+                            <p class="text-gray-600 text-sm">The world-famous Chariot Festival of Lord Jagannath in Puri.</p>
+                        </div>
+                    </div>
+                    <!-- Fest 2 -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-lg transition flex gap-4">
+                        <div class="text-4xl bg-green-100 text-green-600 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Raja Parba</h3>
+                            <p class="text-odia-accent font-medium odia-text mb-1">ରଜ ପର୍ବ</p>
+                            <p class="text-gray-600 text-sm">A unique festival celebrating womanhood, earth, and monsoon.</p>
+                        </div>
+                    </div>
+                    <!-- Fest 3 -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-lg transition flex gap-4">
+                        <div class="text-4xl bg-yellow-100 text-yellow-600 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-wheat"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Nuakhai</h3>
+                            <p class="text-odia-accent font-medium odia-text mb-1">ନୂଆଖାଇ</p>
+                            <p class="text-gray-600 text-sm">The agricultural festival of Western Odisha celebrating the new harvest.</p>
+                        </div>
+                    </div>
+                    <!-- Fest 4 -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-lg transition flex gap-4">
+                        <div class="text-4xl bg-red-100 text-red-600 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-om"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">Durga Puja</h3>
+                            <p class="text-odia-accent font-medium odia-text mb-1">ଦୁର୍ଗା ପୂଜା</p>
+                            <p class="text-gray-600 text-sm">Celebrated with immense grandeur in Cuttack and Bhubaneswar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOD SECTION ================= -->
+        <section id="food" class="page-section fade-in bg-orange-50/50">
+            <div class="max-w-6xl mx-auto py-12 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-odia-primary mb-2 serif-font">Odia Cuisine</h2>
+                    <p class="text-xl text-odia-accent odia-text">ଓଡ଼ିଆ ଖାଦ୍ୟ</p>
+                    <div class="w-24 h-1 bg-odia-accent mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Food 1 -->
+                    <div class="bg-white rounded-xl shadow overflow-hidden group">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-4xl group-hover:bg-gray-300 transition">🍚</div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold text-gray-800">Pakhala Bhata</h3>
+                            <p class="text-odia-accent text-sm mb-2 odia-text">ପଖାଳ ଭାତ</p>
+                            <p class="text-gray-500 text-xs italic mb-2">Ingredients: Rice, Water, Curd, Spices</p>
+                            <p class="text-gray-700 text-sm">Fermented rice dish, perfect for hot summers.</p>
+                        </div>
+                    </div>
+                    <!-- Food 2 -->
+                    <div class="bg-white rounded-xl shadow overflow-hidden group">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-4xl group-hover:bg-gray-300 transition">🥘</div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold text-gray-800">Dalma</h3>
+                            <p class="text-odia-accent text-sm mb-2 odia-text">ଡାଲମା</p>
+                            <p class="text-gray-500 text-xs italic mb-2">Ingredients: Dal, Pumpkin, Papaya</p>
+                            <p class="text-gray-700 text-sm">A nutritious lentil dish cooked with vegetables.</p>
+                        </div>
+                    </div>
+                    <!-- Food 3 -->
+                    <div class="bg-white rounded-xl shadow overflow-hidden group">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-4xl group-hover:bg-gray-300 transition">🍮</div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold text-gray-800">Chhenapoda</h3>
+                            <p class="text-odia-accent text-sm mb-2 odia-text">ଛେନାପୋଡ଼</p>
+                            <p class="text-gray-500 text-xs italic mb-2">Ingredients: Cheese, Sugar, Cardamom</p>
+                            <p class="text-gray-700 text-sm">Roasted cheese dessert, the pride of Odisha.</p>
+                        </div>
+                    </div>
+                    <!-- Food 4 -->
+                    <div class="bg-white rounded-xl shadow overflow-hidden group">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-4xl group-hover:bg-gray-300 transition">🍬</div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold text-gray-800">Rasagola</h3>
+                            <p class="text-odia-accent text-sm mb-2 odia-text">ରସଗୋଲା</p>
+                            <p class="text-gray-500 text-xs italic mb-2">Ingredients: Chhena, Sugar Syrup</p>
+                            <p class="text-gray-700 text-sm">Soft cheese balls soaked in syrup. Origin: Puri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ARTS SECTION (Handicrafts) ================= -->
+        <section id="art" class="page-section fade-in">
+             <div class="max-w-6xl mx-auto py-12 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-odia-primary mb-2 serif-font">Art & Handicrafts</h2>
+                    <p class="text-xl text-odia-accent odia-text">ଶିଳ୍ପ କଳା</p>
+                    <div class="w-24 h-1 bg-odia-accent mx-auto mt-4 rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Art 1 -->
+                    <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                        <h3 class="font-bold text-lg">Pattachitra</h3>
+                        <p class="text-odia-accent text-sm odia-text mb-2">ପଟ୍ଟଚିତ୍ର</p>
+                        <p class="text-gray-600 text-sm">Traditional cloth-based scroll painting based on mythology.</p>
+                    </div>
+                    <!-- Art 2 -->
+                    <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                        <h3 class="font-bold text-lg">Silver Filigree</h3>
+                        <p class="text-odia-accent text-sm odia-text mb-2">ତାରକାସି</p>
+                        <p class="text-gray-600 text-sm">Intricate silver wire work from the Silver City, Cuttack.</p>
+                    </div>
+                    <!-- Art 3 -->
+                    <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                        <h3 class="font-bold text-lg">Stone Carving</h3>
+                        <p class="text-odia-accent text-sm odia-text mb-2">ପଥର ଖୋଦେଇ</p>
+                        <p class="text-gray-600 text-sm">Sculptures inspired by the ancient Kalingan architecture.</p>
+                    </div>
+                    <!-- Art 4 -->
+                    <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                        <h3 class="font-bold text-lg">Sambalpuri Ikat</h3>
+                        <p class="text-odia-accent text-sm odia-text mb-2">ସମ୍ବଲପୁରୀ ଶାଢ଼ୀ</p>
+                        <p class="text-gray-600 text-sm">World-renowned tie-dye textile art.</p>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- ================= CONSERVATION SECTION ================= -->
+        <section id="conservation" class="page-section fade-in">
+            <div class="max-w-4xl mx-auto py-12 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-odia-primary mb-2 serif-font">Conservation</h2>
+                    <p class="text-xl text-odia-accent odia-text">ସଂରକ୍ଷଣ</p>
+                    <div class="w-24 h-1 bg-odia-accent mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="bg-red-50 border border-red-200 p-8 rounded-xl mb-8">
+                    <h3 class="text-2xl font-bold text-red-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-shield-alt"></i> Why Conservation is Important
+                    </h3>
+                    <p class="text-red-900 leading-relaxed mb-4">
+                        Globalization is slowly eroding our indigenous traditions. The intricate art of Pattachitra, the weaving techniques of Sambalpuri, and even the purity of our language are facing challenges. Conserving our culture is not just about history; it is about maintaining our identity for future generations.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100">
+                        <h4 class="font-bold text-lg mb-2">Threats</h4>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>Declining use of Odia language among youth.</li>
+                            <li>Lack of financial support for traditional artisans.</li>
+                            <li>Western influence overshadowing folk music.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100">
+                        <h4 class="font-bold text-lg mb-2">How Youth Can Help</h4>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>Digitizing ancient manuscripts.</li>
+                            <li>Promoting Odia festivals on social media.</li>
+                            <li>Buying authentic handloom products.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT SECTION ================= -->
+        <section id="contact" class="page-section fade-in">
+            <div class="max-w-2xl mx-auto py-12 px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-odia-primary mb-2 serif-font">Join Us</h2>
+                    <p class="text-xl text-odia-accent odia-text">ଯୋଗାଯୋଗ</p>
+                    <div class="w-24 h-1 bg-odia-accent mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-xl font-bold text-center mb-6">Volunteer for Culture</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you for your interest! We will contact you soon.');">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Interest Area</label>
+                            <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none">
+                                <option>Digital Preservation</option>
+                                <option>Event Organizing</option>
+                                <option>Content Writing (Blog)</option>
+                                <option>Artisan Support</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-odia-accent text-white font-bold py-3 rounded-lg hover:bg-red-700 transition-colors">
+                            Submit Application
+                        </button>
+                    </form>
+                </div>
+
+                <div class="mt-8 text-center text-gray-600">
+                    <p class="flex items-center justify-center gap-2"><i class="fas fa-envelope"></i> contact@odiaculture.org</p>
+                    <p class="flex items-center justify-center gap-2 mt-2"><i class="fas fa-map-marker-alt"></i> Bhubaneswar, Odisha, 751001</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t-4 border-odia-accent mt-auto">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-white text-lg font-bold mb-4">Odia Culture Conservation</h3>
+                <p class="text-sm leading-relaxed">Dedicated to preserving the rich heritage, language, and traditions of Odisha for future generations.</p>
+            </div>
+            <div>
+                <h3 class="text-white text-lg font-bold mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li onclick="navigateTo('about')" class="cursor-pointer hover:text-odia-accent">About Us</li>
+                    <li onclick="navigateTo('festivals')" class="cursor-pointer hover:text-odia-accent">Festivals</li>
+                    <li onclick="navigateTo('contact')" class="cursor-pointer hover:text-odia-accent">Volunteer</li>
+                    <li class="cursor-pointer hover:text-odia-accent">Privacy Policy</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white text-lg font-bold mb-4">Connect</h3>
+                <div class="flex space-x-4 mb-4">
+                    <a href="#" class="hover:text-blue-500 transition"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="hover:text-pink-500 transition"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="hover:text-red-600 transition"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
+                <p class="text-xs">© 2026 Odia Culture Conservation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State management
+        let currentPage = 'home';
+
+        // Navigation Function
+        function navigateTo(pageId) {
+            // Update State
+            currentPage = pageId;
+
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target section
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Initialize: Ensure Home is visible on load (handled by CSS, but good for safety)
+        document.addEventListener('DOMContentLoaded', () => {
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
